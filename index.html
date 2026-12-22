@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="style/style.css">
 <header>
-  <h1 class="title">Conway's game of life (By Lukas)</h1>
+  <h1 class="title">LENIA System(By Lukas)</h1>
 </header>
 
 <div class="app">
@@ -10,15 +10,18 @@
     <p>Nombre de cellules : <span id="cellCounter"></span></p>
     <p>Nombre de cellules mortes : <span id="deadCellCounter"></span></p>
     <p>Nombre de cellules nées : <span id="bornCellCounter"></span></p>
+    <h2 class="subtitle">Données</h2>
+    <div class="data">
+      <label>R <input id="R" type="range" min="5" max="25" step="1"> <output id="ROut"></output></label>
+      <label>mu <input id="mu" type="range" min="0.05" max="0.45" step="0.001"> <output id="muOut"></output></label>
+      <label>sigma <input id="sigma" type="range" min="0.005" max="0.07" step="0.001"> <output id="sigmaOut"></output></label>  
+    </div>
   </div>
   <div class="game">
   
     <div class="tools">
-      <button id="addBtn">
-        Ajouter
-      </button>
-      <button id="eraseBtn">
-        Supprimer
+      <button id="placeOrbium">
+        Placer un orbium
       </button>
       <button id="continuousGen">
         Start
@@ -33,10 +36,11 @@
         Réinitialiser
       </button>
     </div>
-    <canvas id="c" width="550" height="550"></canvas>
+    <canvas id="c" width="600" height="600"></canvas>
   </div>
   
 </div>
+<script src="js/orbium.js"></script>
 
 <script src="js/grid.js"></script>
 <script src="js/draw.js"></script>

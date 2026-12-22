@@ -1,0 +1,43 @@
+<link rel="stylesheet" href="style/style.css">
+<header>
+  <h1 class="title">Conway's game of life (By Lukas)</h1>
+</header>
+
+<div class="app">
+  <div class="stats">
+    <h2 class="subtitle">Statistiques</h2>
+    <p>Génération numéro <span id="genCounter"></span></p>
+    <p>Nombre de cellules : <span id="cellCounter"></span></p>
+    <p>Nombre de cellules mortes : <span id="deadCellCounter"></span></p>
+    <p>Nombre de cellules nées : <span id="bornCellCounter"></span></p>
+  </div>
+  <div class="game">
+  
+    <div class="tools">
+      <button id="addBtn">
+        Ajouter
+      </button>
+      <button id="eraseBtn">
+        Supprimer
+      </button>
+      <button id="continuousGen">
+        Start
+      </button>
+      <button id="nextGen">
+        Next Gen
+      </button>
+      <button id="randomFill">
+        Remplir au hasard
+      </button>
+      <button id="deleteAll">
+        Réinitialiser
+      </button>
+    </div>
+    <canvas id="c" width="550" height="550"></canvas>
+  </div>
+  
+</div>
+
+<script src="js/grid.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/main.js"></script>

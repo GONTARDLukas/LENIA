@@ -44,10 +44,30 @@ function nextGen(){
     let cellsSave = cells.slice()
     for(var x=0; x<width; x++){
       for(var y=0; y<height; y++){
-        cells[index(x,y)]=evolution(x,y, cellsSave)
-  
+
+        let nextState = evolution(x,y, cellsSave)
+        if(cells[index(x,y)]>0 && nextState==0) deadCount++;
+        if(cells[index(x,y)]==0 && nextState>0) bornCount++;
+        cells[index(x,y)]=nextState
+        
       }
     }
     draw()
     updateStats()
+}
+// Génère "count" paquets de "size" cellules
+function generateCells(count = 5, size = 26){
+  cells.fill(0)
+  for (let k = 0; k < count; k++) {
+    const cx = Math.floor(Math.random() * width)
+    const cy = Math.floor(Math.random() * height)
+    for (let dx = 0; dx < size; dx++) {
+      for (let dy = 0; dy < size; dy++) {
+        const x = (cx + dx) % width
+        const y = (cy + dy) % height
+        cells[x + y * width] = Math.random()
+      }
+    }
+  }
+  
 }

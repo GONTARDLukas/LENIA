@@ -1,4 +1,13 @@
-<link rel="stylesheet" href="style/style.css">
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lenia</title>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
 <header>
   <h1 class="title">LENIA System(By Lukas)</h1>
 </header>
@@ -7,9 +16,9 @@
   <div class="stats">
     <h2 class="subtitle">Statistiques</h2>
     <p>Génération numéro <span id="genCounter"></span></p>
-    <p>Nombre de cellules : <span id="cellCounter"></span></p>
-    <p>Nombre de cellules mortes : <span id="deadCellCounter"></span></p>
-    <p>Nombre de cellules nées : <span id="bornCellCounter"></span></p>
+    <p>Cellules : <span id="cellCounter"></span></p>
+    <p>Cellules mortes : <span id="deadCellCounter"></span></p>
+    <p>Cellules nées : <span id="bornCellCounter"></span></p>
     <h2 class="subtitle">Données</h2>
     <div class="data">
       <label>R <input id="R" type="range" min="5" max="25" step="1"> <output id="ROut"></output></label>
@@ -20,9 +29,6 @@
   <div class="game">
   
     <div class="tools">
-      <button id="placeOrbium">
-        Placer un orbium
-      </button>
       <button id="continuousGen">
         Start
       </button>
@@ -38,10 +44,22 @@
     </div>
     <canvas id="c" width="600" height="600"></canvas>
   </div>
-  
+  <div class="cells">
+    <h2 class="subtitle">Séléctionner une créature</h2>
+    <div class="list">
+
+    </div>
+  </div>
 </div>
-<script src="js/orbium.js"></script>
+<script src="js/utils.js"></script>
+
+<script src="js/speciesLibrary.js"></script>
+<script src="js/speciesUtils.js"></script>
+<script src="js/speciesTable.js"></script>
 
 <script src="js/grid.js"></script>
 <script src="js/draw.js"></script>
+<script src="js/stats.js"></script>
+
 <script src="js/main.js"></script>
+</body>

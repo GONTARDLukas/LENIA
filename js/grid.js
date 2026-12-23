@@ -9,6 +9,10 @@ const growth = u => 2 * Math.exp(-((u - mu) ** 2) / (2 * sigma ** 2)) - 1
 
 const kernel = [] // tableau des poids
 total=0 // poids totaux
+// chargement du poids des voisins
+/* 
+En fonction de la distance qui sépare une cellule d'une autre, un poids w sera modifié 
+*/
 function loadWeights(R){
   let total=0
     for(var dx=-R; dx<=R; dx++){
@@ -23,16 +27,18 @@ function loadWeights(R){
     }
     return total
 }
+// evolution en fonction des voisins de la cellule
 function evolution(x, y, cells) {
   let sum = 0
   for (const [dx, dy, w] of kernel) {
     const nx = (x + dx + width) % width
     const ny = (y + dy + height) % height
-    sum += w * cells[index(nx, ny)]    // poids × valeur de la voisine
+    sum += w * cells[index(nx, ny)]
   }
-  const u = sum / total               // remplace neighbors / 8
+  const u = sum / total
   return Math.min(1, Math.max(0, cells[index(x, y)] + dt * growth(u)))
 }
+// prochaine génération (application des règles "evolution")
 function nextGen(){
     generation++
     let cellsSave = cells.slice()

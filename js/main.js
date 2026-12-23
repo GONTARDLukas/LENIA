@@ -1,5 +1,4 @@
 const cellCounterTxt = document.getElementById("cellCounter")
-const canvas = document.getElementById("c")
 
 const placeOrbiumBtn =document.getElementById("placeOrbium")
 const nextGenBtn=document.getElementById("nextGen")
@@ -16,18 +15,21 @@ const bornCellCounterEl = document.getElementById("bornCellCounter")
 let generation = 0
 let bornCount = 0   
 let deadCount = 0   
+// nombre de cellules en largeur et en longueur
 
+let R = 13 // taille de "l'anneau" pour la détection voisinage
+let mu = 0.15 // 
+let sigma = 0.017
+let dt = 0.1
 const stats = {
     get generation() { return generation },
     get alive()      { return cells.filter(v => v > 0).length },
     get dead()       { return deadCount },
     get born()       { return bornCount }
   }
-let mu = 0.15
-let sigma = 0.017
-let dt = 0.1
+
 let placeOrbiumActivate=false
-const growth = u => 2 * Math.exp(-((u - mu) ** 2) / (2 * sigma ** 2)) - 1
+const cellsSave = new Float32Array(width * height);
 
 function updateStats() {
     genCounterEl.textContent      = stats.generation
@@ -47,11 +49,13 @@ placeOrbiumBtn.addEventListener("click", () => {
 
 })
 nextGenBtn.addEventListener("click", nextGen)
+// Remplir aléatoirement
 randomFillBtn.addEventListener("click", () => {
     cells = new Float32Array(width * height);
     generateCells()
     draw();
 });
+// Reset
 deleteAllBtn.addEventListener("click", () => {
     cells = new Float32Array(width * height);
     draw();
@@ -64,7 +68,7 @@ deleteAllBtn.addEventListener("click", () => {
 
 
 let timer = null
-
+// Lancer la simulation
 continuousGenBtn.addEventListener("click", () => {
   if (timer === null) {
     timer = setInterval(nextGen, 100)
@@ -83,22 +87,10 @@ continuousGenBtn.addEventListener("click", () => {
   }
 })
 
-const ctx = canvas.getContext("2d");
-
-const cellSize= canvas.width / width
-const cellsSave = new Float32Array(width * height);
-
-let onHold=false
-let mode=0 // 0 = undefined, 1 = add, 2 = suppr,
-
-function ereasing(){
-  mode=2
-}
-function adding(){
-  mode=1
-}
 
 
+
+// détection de click -> ajout d'orbium ?
 canvas.addEventListener("mousedown", (e) => {
   wrappedCords= parseToCord([e.offsetX, e.offsetY])
   wrappedX = wrappedCords[0]
@@ -109,7 +101,7 @@ canvas.addEventListener("mousedown", (e) => {
   draw()
   console.log(wrappedCords)
 })
-
+// cordonnées en index de cellules
 function parseToCord(cords){
   wrappedX = Math.floor(cords[0]/(canvas.clientWidth)*width)
   wrappedY = Math.floor(cords[1]/(canvas.clientHeight)*height)
@@ -117,6 +109,7 @@ function parseToCord(cords){
   return wrappedCords;
 
 }
+// Génère "count" paquets de "size" cellules
 function generateCells(count = 5, size = 26){
   cells.fill(0)
   for (let k = 0; k < count; k++) {
@@ -133,45 +126,6 @@ function generateCells(count = 5, size = 26){
   
 }
 
-
-function deleteCell(cords){
-  wrappedCords = parseToCord(cords)
-  wrappedX=wrappedCords[0]
-  wrappedY=wrappedCords[1]
-  cells[wrappedX+wrappedY*(height)]=0
-  draw()  
-  updateStats()
-
-}
-function updateCell(cords){
-  wrappedCords = parseToCord(cords)
-  wrappedX=wrappedCords[0]
-  wrappedY=wrappedCords[1]
-  cells[wrappedX+wrappedY*(height)]=1
-  drawCell(wrappedX, wrappedY)
-  updateStats()
-
-
-}
-
-
-
-function printBoard(){
-  map = ""
-  for(var x=0; x<width; x++){
-    for(var y=0; y<height; y++){
-      map+=cells[index(x,y)]+""
-    }
-    map+="\n"
-  }
-  console.log(map)
-}
-
-
-
-draw()
-
-
 // affiche les variables dans les curseurs
 function showValues() {
   for (const [id, value] of Object.entries({ R, mu, sigma })) {
@@ -184,7 +138,7 @@ function showValues() {
 document.getElementById("R").addEventListener("input", e => {
   R = Number(e.target.value)
   kernel.length = 0
-  total = loadWeights(R)   // seul R demande de reconstruire le kernel
+  total = loadWeights(R)
   showValues()
 })
 document.getElementById("mu").addEventListener("input", e => {
@@ -195,9 +149,10 @@ document.getElementById("sigma").addEventListener("input", e => {
   sigma = Number(e.target.value)
   showValues()
 })
+total = loadWeights(R)
 
 showValues()
-console.log(canvas.width, canvas.height, canvas.clientWidth, canvas.clientHeight, width, height)
 const [x, y] = parseToCord([canvas.clientWidth / 2, canvas.clientHeight / 2])   // pixels → cases
 placeOrbiumFromCenter(x, y)
 draw()
+console.log({ R, mu, sigma, total, kernel: kernel.length })

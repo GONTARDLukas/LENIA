@@ -1,11 +1,12 @@
-// nombre de cellules en largeur et en longueur
-const width=100
-const height=100
-// grille pour les cellules 
-let cells = new Float32Array(width * height);
-const index = (x,y) => x+y*height
 
-let R = 13 // taille de "l'anneau" pour la détection voisinage
+// grille pour les cellules 
+const index = (x,y) => x+y*height
+const width = 100
+const height = 100
+let cells = new Float32Array(width * height)
+
+const growth = u => 2 * Math.exp(-((u - mu) ** 2) / (2 * sigma ** 2)) - 1
+
 const kernel = [] // tableau des poids
 total=0 // poids totaux
 function loadWeights(R){
@@ -22,7 +23,6 @@ function loadWeights(R){
     }
     return total
 }
-total = loadWeights(R)
 function evolution(x, y, cells) {
   let sum = 0
   for (const [dx, dy, w] of kernel) {
